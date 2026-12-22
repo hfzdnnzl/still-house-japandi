@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Kitchen, 20 × 22 ft — Dapur View 2 — Interactive 3D Design</title>
+  <style>
+    :root {
+      --paper: #f5f0e7;
+      --paper-2: #ebe4d8;
+      --ink: #27342b;
+      --ink-2: #4d5b50;
+      --muted: #727b70;
+      --sage: #71836b;
+      --sage-light: #c8d3c0;
+      --cream: #fbf8f1;
+      --brass: #b08a57;
+      --brass-light: #d7bd93;
+      --line: rgba(39, 52, 43, .18);
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --sans: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #e8e3db; color: var(--ink); font-family: var(--sans); }
+    #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+    .vignette { position: fixed; inset: 0; pointer-events: none; background:
+      linear-gradient(180deg, rgba(245,240,231,.72) 0%, rgba(245,240,231,0) 25%, rgba(245,240,231,0) 74%, rgba(245,240,231,.82) 100%); }
+    .ui { position: fixed; inset: 0; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; padding: 28px 32px 24px; }
+    .ui > * { pointer-events: none; }
+    .ui button { pointer-events: auto; }
+
+    .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+    .brand { pointer-events: none; }
+    .eyebrow { margin: 0 0 10px; font-size: 11px; line-height: 1; font-weight: 700; letter-spacing: .24em; color: var(--ink-2); text-transform: uppercase; }
+    h1 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(32px, 4.2vw, 56px); line-height: .96; letter-spacing: -.025em; color: var(--ink); text-shadow: 0 1px 0 rgba(255,255,255,.38); }
+    .sub { margin: 14px 0 0; font-size: 11px; font-weight: 700; letter-spacing: .16em; color: var(--ink-2); text-transform: uppercase; }
+    .sub span { color: var(--brass); padding: 0 6px; }
+
+    .summary { display: flex; align-items: stretch; gap: 0; background: var(--ink); color: var(--cream); border-radius: 4px; overflow: hidden; box-shadow: 0 10px 30px -14px rgba(39,52,43,.4); margin-top: 4px; }
+    .summary .stat { padding: 12px 18px 11px; border-right: 1px solid rgba(255,255,255,.14); white-space: nowrap; }
+    .summary .stat:last-child { border-right: 0; }
+    .summary b { display: block; font-family: var(--serif); font-size: 22px; font-weight: 500; line-height: 1.1; letter-spacing: -.01em; }
+    .summary small { display: block; margin-top: 4px; font-size: 9px; font-weight: 700; letter-spacing: .17em; color: var(--brass-light); text-transform: uppercase; }
+
+    .spec-card { position: fixed; right: 32px; top: 50%; transform: translateY(-50%); width: 252px; padding: 20px 20px 19px; background: rgba(245,240,231,.87); border: 1px solid rgba(39,52,43,.16); border-radius: 3px; box-shadow: 0 18px 45px -26px rgba(39,52,43,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); pointer-events: auto; }
+    .spec-card h2 { margin: 0 0 4px; font-size: 11px; font-weight: 700; letter-spacing: .19em; color: var(--ink-2); text-transform: uppercase; }
+    .spec-card .rule { width: 32px; height: 3px; background: var(--brass); margin: 10px 0 15px; }
+    .spec-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+    .spec-card li { position: relative; padding-left: 17px; font-size: 12px; line-height: 1.42; font-weight: 500; color: var(--ink); }
+    .spec-card li::before { content: ""; position: absolute; left: 0; top: .48em; width: 7px; height: 7px; border: 1.5px solid var(--brass); border-radius: 50%; }
+    .spec-card .note { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 10px; line-height: 1.5; color: var(--muted); }
+    .hide-card { position: absolute; right: 9px; top: 8px; border: 0; background: transparent; color: var(--muted); font: 18px/1 var(--sans); cursor: pointer; padding: 4px 6px; border-radius: 3px; }
+    .hide-card:hover { color: var(--ink); background: rgba(39,52,43,.07); }
+    .spec-reopen { position: fixed; right: 32px; top: 50%; transform: translateY(-50%); border: 1px solid var(--line); background: rgba(245,240,231,.88); color: var(--ink); font: 700 10px/1 var(--sans); letter-spacing: .13em; text-transform: uppercase; padding: 10px 12px; border-radius: 3px; cursor: pointer; display: none; backdrop-filter: blur(10px); }
+    body.card-hidden .spec-card { display: none; }
+    body.card-hidden .spec-reopen { display: block; }
+
+    .bottom { display: flex; flex-direction: column; align-items: center; gap: 11px; }
+    .hint { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 999px; background: rgba(245,240,231,.72); border: 1px solid rgba(39,52,43,.11); backdrop-filter: blur(10px); font-size: 10px; font-weight: 600; letter-spacing: .07em; color: var(--ink-2); white-space: nowrap; }
+    .hint i { display: inline-block; width: 4px; height: 4px; background: var(--brass); border-radius: 50%; }
+    .views { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; padding: 5px; border-radius: 999px; background: rgba(39,52,43,.92); box-shadow: 0 16px 34px -18px rgba(39,52,43,.6); max-width: calc(100vw - 32px); }
+    .view-btn { appearance: none; border: 0; border-radius: 999px; background: transparent; color: rgba(251,248,241,.68); padding: 9px 14px 9px 12px; font: 600 10.5px/1 var(--sans); letter-spacing: .07em; cursor: pointer; white-space: nowrap; transition: background .18s ease, color .18s ease; }
+    .view-btn b { font-weight: 700; font-size: 9px; color: var(--brass-light); margin-right: 6px; letter-spacing: .04em; }
+    .view-btn:hover { color: var(--cream); background: rgba(255,255,255,.08); }
+    .view-btn:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+    .view-btn.active { background: var(--cream); color: var(--ink); }
+    .view-btn.active b { color: var(--brass); }
+    .credit { font-size: 9px; letter-spacing: .14em; color: rgba(39,52,43,.55); font-weight: 700; text-transform: uppercase; }
+
+    #loading { position: fixed; inset: 0; background: var(--paper); z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; transition: opacity .5s ease, visibility .5s ease; }
+    #loading .mark { width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; position: relative; }
+    #loading .mark::before { content: ""; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--brass); border-top-color: transparent; animation: spin 1.1s linear infinite; }
+    #loading h2 { margin: 0; font-family: var(--serif); font-size: 34px; font-weight: 500; letter-spacing: -.02em; }
+    #loading p { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .15em; color: var(--muted); text-transform: uppercase; }
+    body.ready #loading { opacity: 0; visibility: hidden; pointer-events: none; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 1100px) {
+      .spec-card { width: 224px; right: 20px; padding: 17px; }
+      .ui { padding: 22px 22px 18px; }
+    }
+    @media (max-width: 860px) {
+      .spec-card, .spec-reopen { display: none !important; }
+      .summary .stat { padding: 10px 13px; }
+      .summary b { font-size: 18px; }
+      .summary small { font-size: 8px; }
+      .sub { font-size: 9px; letter-spacing: .11em; line-height: 1.6; }
+      .hint { display: none; }
+      .views { border-radius: 16px; padding: 4px; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; width: calc(100vw - 28px); }
+      .view-btn { padding: 10px 12px; }
+      .ui { padding: 18px 14px 14px; }
+    }
+    @media (max-width: 560px) {
+      .summary .stat:first-child { display: none; }
+      h1 { font-size: 38px; }
+      .credit { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #loading .mark::before { animation-duration: 2.5s; }
+    }
+  </style>
+</head>
+<body class="card-hidden">
+  <canvas id="scene" tabindex="0" aria-label="Interactive 3D kitchen model. Drag to orbit, scroll to zoom."></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div class="ui">
+    <div class="top">
+      <div class="brand">
+        <p class="eyebrow">Interior design study <span style="color:var(--brass)">/</span> Dapur View 2 · Kitchen 20 × 22 ft</p>
+        <h1>Kitchen, 20 × 22 ft</h1>
+        <p class="sub">L-shaped 20 × 22 ft <span>·</span> Kitchen + dining + laundry wing <span>·</span> Japandi</p>
+      </div>
+      <div class="summary" aria-label="Room summary">
+        <div class="stat"><b>20' × 22'</b><small>Room extent</small></div>
+        <div class="stat"><b>270 ft²</b><small>25.1 m²</small></div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div class="hint"><span>Drag to orbit</span><i></i><span>Scroll to zoom</span><i></i><span>Right-drag to pan</span></div>
+      <nav class="views" aria-label="Camera views">
+        <button class="view-btn active" data-view="overview" aria-pressed="true"><b>01</b>Overview</button>
+        <button class="view-btn" data-view="kitchen" aria-pressed="false"><b>02</b>Kitchen view</button>
+        <button class="view-btn" data-view="laundry" aria-pressed="false"><b>03</b>Laundry wing</button>
+        <button class="view-btn" data-view="entrance" aria-pressed="false"><b>04</b>Entrance</button>
+        <button class="view-btn" data-view="cooktop" aria-pressed="false"><b>05</b>Cooktop &amp; hood</button>
+        <button class="view-btn" data-view="appliances" aria-pressed="false"><b>06</b>Appliances</button>
+        <button class="view-btn" data-view="island" aria-pressed="false"><b>07</b>Island seating</button>
+        <button class="view-btn" data-view="dining" aria-pressed="false"><b>08</b>Dining zone</button>
+        <button class="view-btn" data-view="top" aria-pressed="false"><b>09</b>Top view</button>
+      </nav>
+      <div class="credit">True-to-scale 3D model <span style="color:var(--brass)">·</span> GLB embedded <span style="color:var(--brass)">·</span> Press 1–9 to change view</div>
+    </div>
+  </div>
+
+  <aside class="spec-card" aria-label="Kitchen features">
+    <button class="hide-card" id="hide-card" aria-label="Hide feature list" title="Hide feature list">×</button>
+    <h2>In this kitchen</h2>
+    <div class="rule"></div>
+    <ul>
+      <li><b>Dapur View 2</b>: 20 × 22 ft overall L-shape · 270 sq ft / 25.1 m²</li>
+      <li>7′-0″ sink + DW run on the north wall · 36″ fridge at its west end · no cabinet above fridge</li>
+      <li>30″ induction range + 36″ plaster hood on the 12 ft cooktop wall</li>
+      <li>Rice cooker + air fryer on the cooktop-wall counter · blender beside the peninsula</li>
+      <li>Coway-style water dispenser at the west end of the sink run</li>
+      <li>Two white-framed four-pane windows: two small transom panes over two tall panes</li>
+      <li>24″ microwave on raised floating oak wall shelves at hood level (1700 AFF) · no microwave cabinet</li>
+      <li>Second matching shelf over the north prep · Coway dispenser at sink run</li>
+      <li>7′ × 2′ reeded-oak peninsula attached to the cooktop wall + two stools</li>
+      <li>Jute mat moved to the kitchen floor in front of the fridge and sink run</li>
+      <li>10′ × 5′ laundry wing: shoji door, east-facing washer, oak shelves + peg rail on the west wall, clear floor</li>
+      <li>Dining: table pushed to the east wall · upholstered banquette on south wall + 2 chairs · jute rug, washi pendant</li>
+      <li>3′-0″ × 8′-0″ entrance opening at the lower-left of the dining strip, with slat lobby</li>
+    </ul>
+    <p class="note">Dapur View 2: L-shaped 20 × 22 ft kitchen with dining area and laundry wing. Verify dimensions and services on site.</p>
+  </aside>
+  <button class="spec-reopen" id="spec-reopen" aria-label="Show feature list">Features &nbsp;+</button>
+
+  <div id="loading" role="status" aria-live="polite">
+    <div class="mark" aria-hidden="true"></div>
+    <h2>Kitchen, 17 × 10 ft</h2>
+    <p id="loading-status">Unpacking the 3D model…</p>
+  </div>
+
+  <script id="glb-data" type="application/octet-stream">__GLB_BASE64__</script>
+  <script>/*__VIEWER_BUNDLE__*/</script>
+</body>
+</html>

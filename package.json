@@ -1,0 +1,20 @@
+{
+  "name": "kitchen-17x10-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "True-to-scale 3D kitchen design: 17 x 10 ft, U-shaped cabinetry, wall-anchored island.",
+  "type": "commonjs",
+  "scripts": {
+    "render": "python3 work/assemble_20x22.py && node work/render-20x22.mjs overview kitchen cooktop appliances island dining laundry entrance plan --export",
+    "plan": "python3 source/make_floor_plan_20x22.py && node work/render-plan-20x22.mjs",
+    "drawing": "python3 source/make_engineering_drawing.py && node work/render-engineering-drawing.mjs",
+    "viewer": "node source/build_viewer_20x22.mjs",
+    "test": "node work/test-viewer-20x22.mjs",
+    "build": "npm run render && npm run plan && npm run drawing && npm run viewer"
+  },
+  "dependencies": {
+    "esbuild": "^0.25.5",
+    "puppeteer-core": "^24.10.2",
+    "three": "^0.170.0"
+  }
+}
