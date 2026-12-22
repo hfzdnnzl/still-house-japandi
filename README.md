@@ -1,5 +1,8 @@
 # Kitchen 20 × 22 ft — Japandi
 
+**Live site:** [hfzdnnzl.github.io/kitchen-20x22-japandi](https://hfzdnnzl.github.io/kitchen-20x22-japandi/)
+**Repository:** [github.com/hfzdnnzl/kitchen-20x22-japandi](https://github.com/hfzdnnzl/kitchen-20x22-japandi)
+
 L-shaped kitchen from **Dapur View 2**: 10′-0″ × 22′-0″ main kitchen/dining strip plus 10′-0″ × 5′-0″ laundry wing. Net area ≈ 270 sq ft / 25.1 m². Ceiling 12′-0″ (3658 mm) is taken from the elevation in the supplied sketch.
 
 ![Kitchen — 20 × 22 ft](renders/02_kitchen_view.png)
