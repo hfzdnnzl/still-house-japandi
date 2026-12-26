@@ -9,7 +9,7 @@ Still House is a furnished, whole-house model based on the Revision C floor plan
 ## Downloads
 
 - [Interactive 3D viewer](deliverables/House_Japandi_3D.html) — download and open in a WebGL-capable browser for offline use.
-- [Room-by-room renders](deliverables/House_Japandi_Rooms.jpg) and [evening lighting preview](deliverables/House_Japandi_Evening.jpg).
+- [Room-by-room renders](deliverables/House_Japandi_Rooms.jpg), [Bath S close-up](deliverables/House_Japandi_Bath_S.jpg), and [evening lighting preview](deliverables/House_Japandi_Evening.jpg).
 - Revision C floor plan: [A3 PDF](deliverables/House_Plan_HD.pdf), [HD PNG](deliverables/House_Plan_HD.png), and [editable SVG](deliverables/House_Plan_HD.svg).
 
 ## Build and edit
