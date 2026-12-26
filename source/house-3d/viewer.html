@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f3eee4">
+<meta name="description" content="Explore Still House, a furnished Japandi home, in interactive 3D. Switch between daylight and evening, see each room, and download the floor plan.">
 <title>Still House — Japandi Interior</title>
 <script>if (new URLSearchParams(location.search).has('render')) document.documentElement.classList.add('render');</script>
 <style>
@@ -14,6 +15,7 @@ body{min-height:100dvh;padding:0 24px 20px}
 .eyebrow{font-size:10px;letter-spacing:.21em;font-weight:700;text-transform:uppercase;color:var(--oak)}
 h1{font:400 clamp(30px,4vw,48px)/.98 var(--serif);letter-spacing:-.028em;margin:3px 0 0}
 .metrics{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 20px;color:var(--quiet);font-weight:600;font-size:11px;text-align:right;padding:0 0 2px}
+.mast-end{min-width:0;display:grid;justify-items:end;gap:8px}.sheets{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}.sheets a{padding:4px 9px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink);font-weight:600;font-size:11px;white-space:nowrap}.sheets a:hover{background:#fffaf2;border-color:var(--oak)}.sheets a:focus-visible{outline:2px solid var(--oak);outline-offset:2px}
 main{max-width:1700px;margin:14px auto 0;display:grid;gap:14px;grid-template-columns:224px minmax(0,1fr);min-height:600px}
 aside{background:#ede5d8;border:1px solid var(--line);border-radius:14px;padding:15px 13px;display:flex;flex-direction:column;min-width:0}
 .section{font-size:10px;color:var(--quiet);letter-spacing:.17em;text-transform:uppercase;font-weight:700;margin:1px 3px 8px}
@@ -33,6 +35,7 @@ button:disabled{opacity:.5;cursor:default}
 .footer{max-width:1700px;margin:10px auto 0;display:flex;gap:10px;justify-content:space-between;color:var(--quiet);font-size:10px}
 @media(min-height:770px) and (min-width:831px){main{height:calc(100dvh - 123px)}}
 @media(max-width:830px){body{padding:0 10px 12px}.mast{padding-top:13px}.metrics{font-size:10px;gap:3px}.metrics span:nth-child(2){display:none}main{grid-template-columns:1fr;min-height:0;gap:8px;margin-top:8px}aside{padding:8px 8px 7px}.views{display:flex;gap:3px;overflow-x:auto;padding-bottom:2px}.views button{border:1px solid #d5cabb}.swatches,aside .section{display:none}.display{grid-template-rows:auto minmax(390px,67dvh) auto}.caption span:last-child{display:none}.bar{flex-wrap:wrap}.display h2{font-size:20px}.footer span:last-child{display:none}}
+@media(max-width:520px){.mast{align-items:start;flex-direction:column;gap:7px}.mast-end{justify-items:start;gap:5px}.metrics,.sheets{justify-content:start}.metrics{gap:9px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 .render,.render body{overflow:hidden;margin:0;padding:0}.render .mast,.render aside,.render .bar,.render .caption,.render .footer{display:none}.render main,.render .display,.render .viewport{border:0;border-radius:0;display:block;margin:0;padding:0;width:100vw;height:100vh;max-width:none;min-height:0}
 </style>
@@ -40,7 +43,14 @@ button:disabled{opacity:.5;cursor:default}
 <body>
 <header class="mast">
   <div><div class="eyebrow">Residential interiors / Japandi</div><h1>Still House</h1></div>
-  <div class="metrics"><span>REV C FLOOR PLAN</span><span>91.1 m² CLEAR AREA</span><span>ONE LEVEL</span></div>
+  <div class="mast-end">
+    <div class="metrics"><span>REV C FLOOR PLAN</span><span>91.1 m² CLEAR AREA</span><span>ONE LEVEL</span></div>
+    <nav class="sheets" aria-label="Plans and renders">
+      <a href="House_Plan_HD.pdf" target="_blank" rel="noopener">Floor plan PDF</a>
+      <a href="House_Japandi_Rooms.jpg" target="_blank" rel="noopener">Room renders</a>
+      <a href="House_Japandi_Evening.jpg" target="_blank" rel="noopener">Evening preview</a>
+    </nav>
+  </div>
 </header>
 <main>
   <aside aria-label="Saved views">

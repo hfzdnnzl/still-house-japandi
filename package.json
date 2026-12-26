@@ -1,16 +1,13 @@
 {
-  "name": "kitchen-17x10-3d",
+  "name": "still-house-japandi",
   "version": "1.0.0",
   "private": true,
-  "description": "True-to-scale 3D kitchen design: 17 x 10 ft, U-shaped cabinetry, wall-anchored island.",
+  "description": "Still House — whole-house Japandi interior, interactive viewer, renders and measured floor plan.",
   "type": "commonjs",
   "scripts": {
-    "render": "python3 work/assemble_20x22.py && node work/render-20x22.mjs overview kitchen cooktop appliances island dining laundry entrance plan --export",
-    "plan": "python3 source/make_floor_plan_20x22.py && node work/render-plan-20x22.mjs",
-    "drawing": "python3 source/make_engineering_drawing.py && node work/render-engineering-drawing.mjs",
-    "viewer": "node source/build_viewer_20x22.mjs",
-    "test": "node work/test-viewer-20x22.mjs",
-    "build": "npm run render && npm run plan && npm run drawing && npm run viewer",
+    "build": "npm run house3d && npm run pages",
+    "test": "node source/house-3d/render.mjs",
+    "pages": "node source/house-3d/assemble-pages.mjs",
     "houseplan": "python3 source/make_house_plan.py && node source/render-house-plan.mjs",
     "house3d": "python3 source/house-3d/extract-plan.py && node source/house-3d/build.mjs"
   },
