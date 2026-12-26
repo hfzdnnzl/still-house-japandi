@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3eee4">
+<title>Still House — Japandi Interior</title>
+<script>if (new URLSearchParams(location.search).has('render')) document.documentElement.classList.add('render');</script>
+<style>
+:root{color-scheme:light;--paper:#f3eee4;--ink:#342f28;--quiet:#6f6456;--line:#d5cabb;--oak:#815e45;--green:#e1e1d2;--serif:Baskerville,Georgia,serif;--sans:"Avenir Next",Inter,system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font:13px/1.42 var(--sans)}
+body{min-height:100dvh;padding:0 24px 20px}
+.mast{max-width:1700px;margin:auto;display:flex;align-items:end;justify-content:space-between;gap:20px;padding:19px 1px 13px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:10px;letter-spacing:.21em;font-weight:700;text-transform:uppercase;color:var(--oak)}
+h1{font:400 clamp(30px,4vw,48px)/.98 var(--serif);letter-spacing:-.028em;margin:3px 0 0}
+.metrics{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 20px;color:var(--quiet);font-weight:600;font-size:11px;text-align:right;padding:0 0 2px}
+main{max-width:1700px;margin:14px auto 0;display:grid;gap:14px;grid-template-columns:224px minmax(0,1fr);min-height:600px}
+aside{background:#ede5d8;border:1px solid var(--line);border-radius:14px;padding:15px 13px;display:flex;flex-direction:column;min-width:0}
+.section{font-size:10px;color:var(--quiet);letter-spacing:.17em;text-transform:uppercase;font-weight:700;margin:1px 3px 8px}
+button{border:1px solid transparent;color:inherit;cursor:pointer;background:none;font:600 12px/1.3 var(--sans);text-align:left;padding:7px 8px;border-radius:7px}
+button:hover{background:#f6f0e7;border-color:#dfd4c4}button:focus-visible,canvas:focus-visible{outline:2px solid var(--oak);outline-offset:2px}
+button[aria-pressed=true]{background:var(--green);border-color:#c8cbb7;color:#34382b}
+button:disabled{opacity:.5;cursor:default}
+.views{display:grid;gap:3px}.views button{display:flex;align-items:center;gap:9px;white-space:nowrap;padding:6px 7px}.views small{font-size:9px;color:var(--quiet);letter-spacing:.09em;font-variant-numeric:tabular-nums}
+.swatches{margin-top:auto;padding-top:22px}.chips{display:flex;gap:4px;margin:0 3px 6px}.chips i{display:block;width:28px;height:12px;border:1px solid #40372b26;border-radius:4px}.chips i:nth-child(1){background:#b18f6d}.chips i:nth-child(2){background:#e2d8c5}.chips i:nth-child(3){background:#a89c8c}.chips i:nth-child(4){background:#777960}.chips i:nth-child(5){background:#a4674e}.palette{color:var(--quiet);font-size:10px;margin:0 3px}
+.display{min-width:0;border:1px solid var(--line);background:#ede6da;border-radius:14px;overflow:hidden;display:grid;grid-template-rows:auto minmax(500px,1fr) auto}
+.bar,.caption{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:8px 12px;background:#f2ece1}.bar{border-bottom:1px solid var(--line)}.caption{border-top:1px solid var(--line);padding:9px 14px}.caption span{color:var(--quiet);font-size:11px}.caption span:last-child{white-space:nowrap}
+.tools{display:flex;gap:3px;flex-wrap:wrap}.tools button{padding:6px 8px}.tools button[data-doors],.tools button[data-reset]{border-color:#d5cabb}.tools button[aria-pressed=true]{border-color:#c8cbb7}
+.lighting{display:flex;align-items:center;gap:3px;margin-left:4px;padding-left:7px;border-left:1px solid var(--line)}.lighting span{font-size:10px;font-weight:700;color:var(--quiet);padding:0 2px}.tools .lighting [data-lighting="evening"][aria-pressed=true]{background:#594438;color:#fff2db;border-color:#594438}
+.viewport{position:relative;min-width:0;min-height:0;background:#e7dfd1;overflow:hidden;touch-action:none;isolation:isolate}.viewport canvas{width:100%;height:100%;position:absolute;display:block;cursor:grab;outline-offset:-2px}.viewport canvas:active{cursor:grabbing}
+.loading{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;background:#e7dfd1;font-size:15px}.loading[hidden]{display:none}.loading em{font:400 20px var(--serif)}
+.display h2{font:400 24px/.95 var(--serif);margin:0;white-space:nowrap}.display .index{font:700 9px/1 var(--sans);color:var(--oak);letter-spacing:.14em;margin-right:7px}
+.footer{max-width:1700px;margin:10px auto 0;display:flex;gap:10px;justify-content:space-between;color:var(--quiet);font-size:10px}
+@media(min-height:770px) and (min-width:831px){main{height:calc(100dvh - 123px)}}
+@media(max-width:830px){body{padding:0 10px 12px}.mast{padding-top:13px}.metrics{font-size:10px;gap:3px}.metrics span:nth-child(2){display:none}main{grid-template-columns:1fr;min-height:0;gap:8px;margin-top:8px}aside{padding:8px 8px 7px}.views{display:flex;gap:3px;overflow-x:auto;padding-bottom:2px}.views button{border:1px solid #d5cabb}.swatches,aside .section{display:none}.display{grid-template-rows:auto minmax(390px,67dvh) auto}.caption span:last-child{display:none}.bar{flex-wrap:wrap}.display h2{font-size:20px}.footer span:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.render,.render body{overflow:hidden;margin:0;padding:0}.render .mast,.render aside,.render .bar,.render .caption,.render .footer{display:none}.render main,.render .display,.render .viewport{border:0;border-radius:0;display:block;margin:0;padding:0;width:100vw;height:100vh;max-width:none;min-height:0}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div><div class="eyebrow">Residential interiors / Japandi</div><h1>Still House</h1></div>
+  <div class="metrics"><span>REV C FLOOR PLAN</span><span>91.1 m² CLEAR AREA</span><span>ONE LEVEL</span></div>
+</header>
+<main>
+  <aside aria-label="Saved views">
+    <div class="section">Explore the house</div>
+    <nav class="views" aria-label="Room views">
+      <button data-view="overview" aria-pressed="true"><small>00</small> Whole house</button>
+      <button data-view="plan" aria-pressed="false"><small>01</small> Top view</button>
+      <button data-view="kitchen" aria-pressed="false"><small>02</small> Kitchen &amp; dining</button>
+      <button data-view="living" aria-pressed="false"><small>03</small> Living room</button>
+      <button data-view="nw" aria-pressed="false"><small>04</small> Bedroom NW</button>
+      <button data-view="west" aria-pressed="false"><small>05</small> Bedroom W</button>
+      <button data-view="se" aria-pressed="false"><small>06</small> Bedroom SE</button>
+      <button data-view="northBath" aria-pressed="false"><small>07</small> Bath N</button>
+      <button data-view="southBath" aria-pressed="false"><small>08</small> Bath S</button>
+      <button data-view="utility" aria-pressed="false"><small>09</small> Entry &amp; utility</button>
+    </nav>
+    <div class="swatches"><div class="section">Material palette</div><div class="chips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p class="palette">Oak · Linen · Stone · Olive · Clay</p></div>
+  </aside>
+  <section class="display" aria-label="Interactive three-dimensional house">
+    <header class="bar">
+      <h2><span class="index" data-index>00</span><span data-title>Whole house</span></h2>
+      <div class="tools" aria-label="Model controls">
+        <button data-wall="cutaway" aria-pressed="true">Cutaway</button><button data-wall="full" aria-pressed="false">Full walls</button><button data-wall="room" aria-pressed="false" disabled>Room study</button>
+        <button data-doors aria-pressed="true">Doors open</button><button data-reset>Reset view</button>
+        <div class="lighting" role="group" aria-label="Lighting preset"><span aria-hidden="true">Lighting</span><button data-lighting="daylight" aria-pressed="true">Daylight</button><button data-lighting="evening" aria-pressed="false">Evening</button></div>
+      </div>
+    </header>
+    <div class="viewport"><canvas aria-label="3D model of the furnished house" tabindex="0"></canvas><div class="loading"><em>Preparing the model…</em></div></div>
+    <div class="caption"><span data-note></span><span>Drag to orbit · Scroll to zoom · Right-drag to pan</span></div>
+  </section>
+</main>
+<footer class="footer"><span>Concept only · Ceiling, window heights, fixtures and studio lighting are illustrative.</span><span>REV C · 6.85 m × 14.95 m exterior · 810 mm doors</span></footer>
+<script>/* STANDALONE_VIEWER */</script>
+</body>
+</html>

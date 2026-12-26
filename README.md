@@ -93,3 +93,14 @@ npm run test       # viewer smoke test
 3. D1 is a shoji-style door; D2 is an open framed entrance opening (the sketch labels it “Entrance” but shows no leaf).
 4. Dining furniture, Coway-style dispenser, wall shelves and appliances are shown for design intent; confirm exact product sizes and code clearances before purchase.
 5. Concept design only — not a construction, structural or MEP package.
+
+## Still House · Japandi whole-house design
+
+The furnished model follows the Revision C floor plan: 3.20 m clear on each side of the divider, with six 810 mm door openings. Download the [interactive 3D viewer](deliverables/House_Japandi_3D.html) and open it in a WebGL-capable browser to explore the cutaway, full-height walls, and individual room studies. Use **Lighting** to switch between **Daylight** and **Evening**. The viewer works offline.
+
+- [Whole-house overview](deliverables/House_Japandi_Overview.jpg) and [room-by-room studies](deliverables/House_Japandi_Rooms.jpg)
+- [Evening lighting preview](deliverables/House_Japandi_Evening.jpg)
+- Revision C plan: [A3 PDF](deliverables/House_Plan_HD.pdf), [HD PNG](deliverables/House_Plan_HD.png), and [editable SVG](deliverables/House_Plan_HD.svg)
+- [3D build instructions](source/house-3d/README.md) and [plan editing guide](House_Plan_EDITING.md)
+
+The furnishings and lighting are a design concept, not construction or electrical drawings.

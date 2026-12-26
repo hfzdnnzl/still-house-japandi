@@ -10,7 +10,9 @@
     "drawing": "python3 source/make_engineering_drawing.py && node work/render-engineering-drawing.mjs",
     "viewer": "node source/build_viewer_20x22.mjs",
     "test": "node work/test-viewer-20x22.mjs",
-    "build": "npm run render && npm run plan && npm run drawing && npm run viewer"
+    "build": "npm run render && npm run plan && npm run drawing && npm run viewer",
+    "houseplan": "python3 source/make_house_plan.py && node source/render-house-plan.mjs",
+    "house3d": "python3 source/house-3d/extract-plan.py && node source/house-3d/build.mjs"
   },
   "dependencies": {
     "esbuild": "^0.25.5",
