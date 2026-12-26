@@ -77,8 +77,8 @@ export function furnishService(p) {
     f.disk(`${n} · dispenser pump`, .285, .956, .264, .014, .011, m.brass);
   }
 
-  function toilet(n, x, z) {
-    const f = frame(x, z);
+  function toilet(n, x, z, yaw = 0) {
+    const f = frame(x, z, yaw);
     f.block(`${n} · concealed-cistern flush plate`, 0, .985, .018, .207, .132, .025, m.steel, .014);
     f.disk(`${n} · full flush`, .031, .985, .034, .024, .008, m.cream, true);
     f.disk(`${n} · half flush`, -.032, .985, .034, .016, .008, m.cream, true);
@@ -122,17 +122,52 @@ export function furnishService(p) {
     cyl(`${n} · wash bottle cap`, 6.616, 1.391, z0 + .72, .017, .017, .017, m.ink, 20);
   }
 
+  function southShower() {
+    const name='Bath S';
+    const west=5.38, east=6.70, north=8.98, south=9.88, entryRight=6.13;
+    const w=east-west, d=south-north;
+    box(`${name} · recessed-look wet floor`,(west+east)/2,.007,(north+south)/2,w,.014,d,grout);
+    for(let i=0;i<3;i++) for(let j=0;j<2;j++) {
+      box(`${name} · honed floor tile`,west+(i+.5)*w/3,.016,north+(j+.5)*d/2,w/3-.004,.005,d/2-.004,tile[(i+2*j)%tile.length]);
+    }
+    for(let i=0;i<4;i++) for(let j=0;j<3;j++) {
+      const y=.025+(i+.5)*.55;
+      box(`${name} · north limestone wall tile`,west+(j+.5)*w/3,y,north+.009,w/3-.003,.547,.018,tile[(i+j)%tile.length]);
+      box(`${name} · east limestone return tile`,east-.009,y,north+(j+.5)*d/3,.018,.547,d/3-.003,tile[(i+2*j)%tile.length]);
+    }
+    // Fixed glass at the vanity side and a short return; leave a walk-in gap
+    // at the southwest corner of the shower, opposite the clear approach.
+    for(const [x,z,width,depth] of [[west,(north+south)/2,.012,d],[(entryRight+east)/2,south,east-entryRight,.012]]) {
+      box(`${name} · fixed shower glass`,x,1.05,z,width,2.02,depth,glass);
+      box(`${name} · brushed brass floor channel`,x,.034,z,width<depth?.020:width,.026,depth<width?.020:depth,m.brass);
+    }
+    for(const [x,z] of [[west,north+.016],[west,south-.012],[entryRight+.012,south],[east-.012,south]]) {
+      box(`${name} · brass glass edge`,x,1.05,z,.021,2.05,.022,m.brass);
+    }
+    const f=frame(6.235,north+.018);
+    f.block(`${name} · mixer wall plate`,0,1.103,.016,.21,.125,.031,m.brass);
+    for(const x of [-.047,.047]) f.disk(`${name} · mixer control`,x,1.103,.046,.024,.040,m.brass,true);
+    line(`${name} · shower riser`,[[0,1.15,.051],[0,1.91,.051],[0,2.076,.056],[0,2.130,.137],[0,2.130,.361],[0,2.106,.379]].map(v=>f.point(...v)),.011,m.brass);
+    f.disk(`${name} · rainfall shower`,0,2.098,.379,.115,.022,m.brass);
+    f.disk(`${name} · shower diffuser`,0,2.084,.379,.10,.005,m.ink);
+    f.block(`${name} · soap ledge`,-.48,1.235,.081,.23,.031,.139,m.stone,.009);
+    f.disk(`${name} · amber wash bottle`,-.48,1.303,.09,.026,.104,m.clay);
+    f.disk(`${name} · wash bottle cap`,-.48,1.360,.09,.018,.011,m.ink);
+    f.block(`${name} · linear drain`,0,.021,.18,.43,.006,.053,m.steel,.002);
+    for(let i=0;i<9;i++) f.block(`${name} · drain slots`,(i-4)*.042,.025,.18,.012,.0015,.039,m.ink,.0005);
+  }
+
   // Bath N: the west leaf opens into the clear NW corner; the shower is entered
   // from the south end, after walking past the compact vanity.
   shower('Bath N', 7.03, 8.83, 7.985);
   toilet('Bath N', 5.465, 7.037);
   vanity('Bath N', 4.977, 8.825, Math.PI, m.oak);
 
-  // Bath S: the north-pointing SW leaf clears the west vanity. Fixtures and
-  // screens stay out of the sweep, with a clear approach from the south.
-  shower('Bath S', 8.98, 10.62, 9.79);
-  toilet('Bath S', 5.471, 8.987);
-  vanity('Bath S', 4.585, 9.376, Math.PI / 2, m.paleOak);
+  // Bath S: north-wall vanity, northeast shower, east-wall WC facing west.
+  // Keep the existing southwest hinge and the full 810 mm swing.
+  southShower();
+  toilet('Bath S', 6.693, 10.25, -Math.PI / 2);
+  vanity('Bath S', 4.968, 8.986, 0, m.paleOak);
 
   // Utility: all millwork stays on the south side and ends before the 810 mm entry.
   const u = frame(.502, 1.485, Math.PI);

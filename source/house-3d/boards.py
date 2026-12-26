@@ -76,7 +76,7 @@ def make_gallery():
            ('west','Bedroom W','Open timber headboard  /  clay accents'),
            ('se','Bedroom SE','Upholstered bed  /  vanity  /  ensuite access'),
            ('northBath','Bath N','Floating oak vanity  /  glazed shower'),
-           ('southBath','Bath S','Warm stone  /  brass fittings  /  open shower entry'),
+           ('southBath','Bath S','North vanity  /  corner shower  /  east-wall WC'),
            ('utility','Entry & utility','Folding counter  /  laundry and shoe storage')]
     W,H=2160,3729
     board=Image.new('RGB',(W,H),PAPER); d=ImageDraw.Draw(board)

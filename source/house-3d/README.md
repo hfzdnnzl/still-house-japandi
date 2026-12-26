@@ -13,7 +13,7 @@ The first command bundles the viewer into one offline HTML file in `deliverables
 
 - `day.mjs`: kitchen, dining and living.
 - `bedrooms.mjs`: the three bedrooms.
-- `service.mjs`: both baths and the entry utility.
+- `service.mjs`: both baths and the entry utility. Bath N keeps its original layout; Bath S has the north-wall vanity, northeast corner shower, and east-wall WC.
 - `shell.mjs`: the architectural model and standalone room exhibits.
 - `viewer.mjs`: view presets and controls; `lighting.mjs`: daylight and warm evening lighting, with local illumination and glowing fixtures.
 

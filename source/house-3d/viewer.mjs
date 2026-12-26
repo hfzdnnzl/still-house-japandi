@@ -17,7 +17,7 @@ const presets = {
   west:{ n:'05',name:'Bedroom W',note:'A compact room with layered textiles and a clear route from the door.',target:[1.70,.59,7.30],dir:[1.00,1.13,-1.00],height:4.32,width:4.2 },
   se:{ n:'06',name:'Bedroom SE',note:'A low bed and natural textures leave the north side open for both doorways.',target:[5.07,.48,13.02],dir:[-1.01,1.25,-1.18],height:4.85,width:4.75 },
   northBath:{ n:'07',name:'Bath N',note:'A glazed shower and compact fixtures use the east side without crowding the corner door.',target:[5.64,.7,7.95],dir:[-1.1,1.34,1.02],height:3.50,width:3.3 },
-  southBath:{ n:'08',name:'Bath S',note:'Stone-look surfaces and timber joinery carry the same material palette into the ensuite.',target:[5.63,.67,9.83],dir:[-1.1,1.37,1.05],height:3.45,width:3.3 },
+  southBath:{ n:'08',name:'Bath S',note:'Vanity on the north wall, shower in the northeast corner, and WC facing the open floor.',target:[5.63,.67,9.83],dir:[-1.1,1.37,1.05],height:3.45,width:3.3 },
   utility:{ n:'09',name:'Entry & utility',note:'Laundry storage sits clear of the route from the front door into the kitchen.',target:[1.79,.55,.90],dir:[1.05,1.12,-1.17],height:3.9,width:3.85 },
 };
 const sections = {
@@ -27,7 +27,7 @@ const sections = {
   west:['bed2',['west','south'],[1.08,1.25,-1.12],[1.74,.81,7.17],5.35,5.25],
   se:['bed3',['south','east'],[-1.00,1.29,-1.13],[5.08,.81,12.82],5.75,5.60],
   northBath:['bath1',['east','south'],[-1.20,1.18,-.92],[5.65,1.04,7.96],4.20,4.35],
-  southBath:['bath2',['north','east'],[-.31,1.07,1.30],[5.66,1.01,9.80],4.15,4.45],
+  southBath:['bath2',['north','east'],[-.78,1.57,1.36],[5.66,1.01,9.80],4.15,4.45],
   utility:['utility',['south','west'],[.73,1.13,-1.31],[1.82,.81,.82],4.75,4.80],
 };
 
